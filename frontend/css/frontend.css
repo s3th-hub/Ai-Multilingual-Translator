@@ -1,0 +1,185 @@
+/*
+ * AI Multilingual Translator — Frontend Styles
+ * BEM · responsive-first · no inline styles
+ */
+
+/* ── Base Variables ────────────────────────────────────────────────────── */
+.aimt-switcher {
+    --aimt-sw-bg:      #ffffff;
+    --aimt-sw-border:  #d1d5db;
+    --aimt-sw-text:    #111827;
+    --aimt-sw-hover:   #f3f4f6;
+    --aimt-sw-active:  #2563eb;
+    --aimt-sw-radius:  8px;
+    --aimt-sw-shadow:  0 4px 12px rgba(0,0,0,.12);
+    --aimt-sw-z:       9999;
+
+    position: relative;
+    display: inline-block;
+    font-family: inherit;
+    font-size: .9rem;
+}
+
+/* ── Dropdown variant ──────────────────────────────────────────────────── */
+.aimt-switcher--dropdown .aimt-switcher__current {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--aimt-sw-bg);
+    border: 1px solid var(--aimt-sw-border);
+    border-radius: var(--aimt-sw-radius);
+    cursor: pointer;
+    user-select: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.aimt-switcher--dropdown .aimt-switcher__current:hover,
+.aimt-switcher--dropdown .aimt-switcher__current:focus {
+    border-color: var(--aimt-sw-active);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+    outline: none;
+}
+
+.aimt-switcher__arrow {
+    font-size: .65rem;
+    opacity: .7;
+    transition: transform .2s;
+}
+
+.aimt-switcher--dropdown.is-open .aimt-switcher__arrow {
+    transform: rotate(180deg);
+}
+
+/* Dropdown panel */
+.aimt-switcher__dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 160px;
+    background: var(--aimt-sw-bg);
+    border: 1px solid var(--aimt-sw-border);
+    border-radius: var(--aimt-sw-radius);
+    box-shadow: var(--aimt-sw-shadow);
+    list-style: none;
+    margin: 0;
+    padding: 4px 0;
+    z-index: var(--aimt-sw-z);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity .15s, transform .15s, visibility .15s;
+}
+
+.aimt-switcher--dropdown.is-open .aimt-switcher__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.aimt-switcher__option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: background .1s;
+    color: var(--aimt-sw-text);
+}
+
+.aimt-switcher__option:hover {
+    background: var(--aimt-sw-hover);
+}
+
+.aimt-switcher__option--active {
+    background: #eff6ff;
+    color: var(--aimt-sw-active);
+    font-weight: 600;
+}
+
+.aimt-checkmark {
+    margin-left: auto;
+    font-size: .8rem;
+    color: var(--aimt-sw-active);
+}
+
+/* ── Flags variant ─────────────────────────────────────────────────────── */
+.aimt-switcher--flags .aimt-switcher__flags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.aimt-flag-btn {
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    padding: 4px 6px;
+    cursor: pointer;
+    font-size: 1.4rem;
+    line-height: 1;
+    transition: border-color .15s, transform .15s;
+}
+
+.aimt-flag-btn:hover {
+    border-color: var(--aimt-sw-border);
+    transform: scale(1.15);
+}
+
+.aimt-flag-btn--active {
+    border-color: var(--aimt-sw-active);
+    background: #eff6ff;
+}
+
+/* ── Buttons variant ───────────────────────────────────────────────────── */
+.aimt-switcher--buttons .aimt-switcher__buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.aimt-lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 14px;
+    background: var(--aimt-sw-bg);
+    border: 1px solid var(--aimt-sw-border);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--aimt-sw-text);
+    transition: background .15s, border-color .15s, color .15s;
+}
+
+.aimt-lang-btn:hover {
+    border-color: var(--aimt-sw-active);
+    color: var(--aimt-sw-active);
+}
+
+.aimt-lang-btn--active {
+    background: var(--aimt-sw-active);
+    border-color: var(--aimt-sw-active);
+    color: #fff;
+}
+
+/* ── Shared flag display ───────────────────────────────────────────────── */
+.aimt-flag {
+    font-size: 1.1em;
+    line-height: 1;
+}
+
+/* ── Loading state ─────────────────────────────────────────────────────── */
+.aimt-switcher.is-loading {
+    pointer-events: none;
+    opacity: .6;
+}
+
+/* ── RTL override ──────────────────────────────────────────────────────── */
+[dir="rtl"] .aimt-switcher__dropdown {
+    left: auto;
+    right: 0;
+}

@@ -1,0 +1,16 @@
+vendor/
+node_modules/
+*.log
+.DS_Store
+.env
+/tmp/
+*.zip
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# WP test artifacts
+/tmp/wordpress/
+/tmp/wordpress-tests-lib/

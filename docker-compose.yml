@@ -1,0 +1,74 @@
+version: "3.9"
+
+services:
+
+  # ── MySQL ────────────────────────────────────────────────────────────────
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── WordPress ────────────────────────────────────────────────────────────
+  wordpress:
+    image: wordpress:6.5-php8.2-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST:     db
+      WORDPRESS_DB_NAME:     wordpress
+      WORDPRESS_DB_USER:     wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DEBUG:       "true"
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_DEBUG_LOG', true);
+        define('WP_DEBUG_DISPLAY', false);
+        define('SCRIPT_DEBUG', true);
+    volumes:
+      # Mount plugin directly for live editing.
+      - .:/var/www/html/wp-content/plugins/ai-multilingual-translator
+      - wp_data:/var/www/html
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # ── phpMyAdmin ───────────────────────────────────────────────────────────
+  phpmyadmin:
+    image: phpmyadmin:latest
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: wordpress
+      PMA_PASSWORD: wordpress
+
+  # ── Xdebug sidecar note ──────────────────────────────────────────────────
+  # Xdebug is pre-installed in the wordpress image.
+  # Drop an xdebug.ini into the container or use WP_CLI:
+  #
+  #   docker compose exec wordpress bash
+  #   echo "xdebug.mode=debug
+  #   xdebug.start_with_request=yes
+  #   xdebug.client_host=host.docker.internal
+  #   xdebug.client_port=9003" > /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
+  #   apache2ctl graceful
+
+volumes:
+  db_data:
+  wp_data:
